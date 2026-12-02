@@ -89,3 +89,12 @@ Open an issue with the version, browser, operating system, steps to reproduce, e
 ## License and credits
 
 See [NOTICE.md](NOTICE.md). The application source code is licensed under the [MIT License](LICENSE). No license to third-party card art, rules text, logos, card data or price feeds is granted by a software license.
+
+## Project Links
+
+- [Download MTG Vault](https://github.com/CadeCrowley/MTG-Vault/releases)
+- [Roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Report a Bug](https://github.com/CadeCrowley/MTG-Vault/issues/new/choose)
+- [Community Discussions](https://github.com/CadeCrowley/MTG-Vault/discussions)

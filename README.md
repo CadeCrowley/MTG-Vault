@@ -84,8 +84,8 @@ Collection and deck state is kept in the browser's IndexedDB. The local server b
 
 ## Contributing
 
-Open an issue with the version, browser, operating system, steps to reproduce, expected and actual result. Remove personal collection information from screenshots and logs. Contributions and refactoring suggestions are welcome after the repository owner has selected a code license.
+Open an issue with the version, browser, operating system, steps to reproduce, expected and actual result. Remove personal collection information from screenshots and logs. Contributions and refactoring suggestions are welcome under the MIT License.
 
 ## License and credits
 
-See [NOTICE.md](NOTICE.md). Before public open-source release, the repository owner must add a code license. No license to third-party card art, rules text, logos, card data or price feeds is granted by a software license.
+See [NOTICE.md](NOTICE.md). The application source code is licensed under the [MIT License](LICENSE). No license to third-party card art, rules text, logos, card data or price feeds is granted by a software license.

@@ -98,3 +98,9 @@ See [NOTICE.md](NOTICE.md). The application source code is licensed under the [M
 - [Contributing Guidelines](CONTRIBUTING.md)
 - [Report a Bug](https://github.com/CadeCrowley/MTG-Vault/issues/new/choose)
 - [Community Discussions](https://github.com/CadeCrowley/MTG-Vault/discussions)
+
+## Community Standards
+
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security Policy](SECURITY.md)
+- [Accessibility Statement](ACCESSIBILITY.md)

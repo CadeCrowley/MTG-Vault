@@ -1,4 +1,4 @@
-﻿---
+---
 name: Bug report
 about: Report a reproducible problem with MTG Vault
 title: "[BUG] "

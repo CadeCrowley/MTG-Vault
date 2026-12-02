@@ -1,0 +1,22 @@
+# Local data and exported collections
+*.csv
+*.json
+*.jsonl
+*.jsonl.gz
+*.data
+*.part
+*.zip
+*.log
+*.db
+*.sqlite*
+backup*/
+backups/
+exports/
+catalog/
+cache/
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

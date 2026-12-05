@@ -1,4 +1,4 @@
-﻿# Security Policy
+# Security Policy
 
 ## Supported Versions
 
@@ -6,8 +6,8 @@ MTG Vault is currently in early public beta.
 
 | Version | Support status |
 | ------- | -------------- |
-| 0.8.1   | Current beta   |
-| < 0.8.1 | Unsupported    |
+| 0.9.1   | Current beta   |
+| < 0.9.1 | Unsupported    |
 
 Security fixes will generally target the latest available release.
 

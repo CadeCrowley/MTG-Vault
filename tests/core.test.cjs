@@ -1,0 +1,13 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');const C=require('../vault-core.js');
+const row={name:'Sol Ring',qty:3,rowId:'r',locId:'l',collectionId:'c',finish:'normal'};
+const fixture=()=>({version:1,collection:[{...row}],decks:[{id:'d',name:'Test',rows:[{name:'Sol Ring',qty:1}]}],cache:{},collections:[{id:'c',name:'Test'}],locations:[{id:'l',collectionId:'c',name:'Binder',type:'binder',slots:['r','r','r']}],demo:false});
+test('valid backup and physical count exclude deck copies',()=>{const s=fixture();assert.deepEqual(C.validate(C.parseBackup(JSON.stringify(s))),{cards:3,rows:2,decks:1,collections:1,locations:1})});
+test('old version 1 without location metadata is accepted',()=>{assert.equal(C.validate({version:1,collection:[{name:'A',qty:1}],decks:[],cache:{}}).cards,1)});
+for(const value of [0,-1,1.5,'3',NaN,Infinity,1000001])test('reject quantity '+String(value),()=>{let s=fixture();s.collection[0].qty=value;assert.throws(()=>C.validate(s))});
+test('reject duplicate physical row IDs',()=>{let s=fixture();s.collection.push({...row});assert.throws(()=>C.validate(s),/Duplicate/)});
+test('reject orphaned location reference',()=>{let s=fixture();s.collection[0].locId='gone';assert.throws(()=>C.validate(s),/reference/)});
+test('reject circular hierarchy',()=>{let s=fixture();s.locations[0].type='box';s.locations[0].parentId='l';assert.throws(()=>C.validate(s),/cyclic/)});
+test('reject malformed card cache and prototype keys',()=>{let s=fixture();s.cache=JSON.parse('{"__proto__":{}}');assert.throws(()=>C.validate(s));s.cache={x:{card_faces:{}}};assert.throws(()=>C.validate(s))});
+test('reject invalid JSON and unsupported backup version',()=>{assert.throws(()=>C.parseBackup('{'));assert.throws(()=>C.validate({...fixture(),version:2}))});
+test('large collection indexed counts',()=>{let rows=Array.from({length:50000},(_,i)=>({qty:2,locId:'l'+i%100,collectionId:'c'+i%5,finish:i%2?'foil':'normal'}));let c=C.groupCounts(rows);assert.equal(c.total,100000);assert.equal(c.foil,50000);assert.equal(c.loc.get('l0'),1000);assert.equal(c.coll.get('c0'),20000)});

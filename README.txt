@@ -1,3 +1,59 @@
+MTG Vault v0.9.1 - Themes & Visual Polish
+=========================================
+Beta-Kandidat, noch nicht auf GitHub veröffentlicht.
+
+Neu: Dark, Hell/Light und Red (Weinrot, Schwarz, Gold und Weiss).
+Theme-Wähler oben neben DE/EN. Die Auswahl wird lokal im Browser gespeichert.
+Navigation links kann ein- und ausgeblendet werden; bei schmalen Fenstern
+startet sie eingeklappt. Animationen respektieren prefers-reduced-motion.
+Anwendungslogik und IndexedDB-Schema des RC1 bleiben unverändert.
+
+Installation: Backup exportieren, Server stoppen, vollständiges Paket in einen
+neuen Ordner entpacken, Start-Vault.cmd ausführen. Für getrennte Abnahme ein
+separates Browserprofil verwenden. Siehe V0.9.1-CHANGES.md und TESTING.md.
+
+Die Abnahme des vorherigen RC1 wurde vom Maintainer als erfolgreich gemeldet.
+Für v0.9.1 wurden 16 Node-Tests und acht Browser-Prüfgruppen mit simulierter
+IndexedDB bestanden. Die neue Version muss noch nativ abgenommen werden.
+
+Historische Hinweise zu RC1 (damaliger Stand):
+
+MTG Vault v0.9.0 RC1 - Stability & Internationalization
+========================================================
+Noch nicht zur öffentlichen Veröffentlichung freigegeben.
+
+UPDATE (vollständiges Paket, nicht nur HTML ersetzen)
+1. Im bisherigen Browserprofil ein JSON-Backup exportieren und extern sichern.
+2. Alten Node-Server mit Ctrl+C beenden, alle MTG Vault-Tabs schliessen.
+3. RC1 in einen separaten Ordner entpacken. Nicht im Git-Repository ersetzen,
+   bevor die Abnahme erfolgreich ist. Node.js LTS vorausgesetzt.
+4. Start-Vault.cmd starten. Gleiche URL http://127.0.0.1:8765/ verwenden.
+   Die Anwendung verwendet den bisherigen IndexedDB-Bestand. Änderungen im RC
+   verändern diesen Bestand. Wer getrennt testen möchte, nutzt ein anderes
+   Browserprofil und importiert dort ein Backup. Gleiches Profil und gleiche
+   URL sind keine separate Testdatenbank!
+5. DE / EN oben umschalten. Physische Kartensprache und Daten bleiben unverändert.
+6. Abnahme gemäss V0.9-ACCEPTANCE.md und TESTING.md durchführen.
+
+Änderungen: Workspace-Redesign, DE/EN UI (Restübersetzungen offen), indexierter
+Deckabgleich, Bestandszählung und Sortierung optimiert, validierte Backup-
+Wiederherstellung, Schreibsperre bei fehlerhaftem Datenbankstart, Rollback bei
+fehlgeschlagenen ausgewählten Änderungen, Server-Härtung und Regressionstests.
+Die IndexedDB-Schemaversion bleibt 1; Katalogcache bleibt am bisherigen Ort.
+
+Sicherheitsgrenzen: 128 MiB CSV/TXT/JSON-Backup, 250'000 Bestands-/Deckzeilen
+zusammen, 1'000'000 physische Exemplare, 1'000'000 Exemplare je Deck,
+128 Ebenen der Lagerhierarchie, 2 GiB komprimierter/übertragener Katalog und
+20 GiB dekodierter Katalog, 4 MiB je Katalogdatensatz. Grössere Datenbestände
+können abgelehnt werden. Keine vollständige unabhängige Sicherheitsprüfung.
+
+Tests: 16 Node-Tests bestanden, sieben Browser-Prüfgruppen mit simuliertem
+IndexedDB bestanden. Browser-Navigation in Testumgebung durch Administrator-
+richtlinie blockiert; realer Browser-/CSP-Integrationstest, Windows, Live-API
+und vollständige Übersetzungsabdeckung noch offen. Siehe V0.9-ACCEPTANCE.md.
+
+Ältere Versionshinweise:
+
 MTG Vault v0.8.1 - Karteneigenschaften
 ====================================
 Update von v0.8: Backup erstellen, Anwendung schliessen, HTML ersetzen

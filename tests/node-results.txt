@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: valid backup and physical count exclude deck copies
+ok 1 - valid backup and physical count exclude deck copies
+  ---
+  duration_ms: 1.657571
+  type: 'test'
+  ...
+# Subtest: old version 1 without location metadata is accepted
+ok 2 - old version 1 without location metadata is accepted
+  ---
+  duration_ms: 0.151513
+  type: 'test'
+  ...
+# Subtest: reject quantity 0
+ok 3 - reject quantity 0
+  ---
+  duration_ms: 0.301865
+  type: 'test'
+  ...
+# Subtest: reject quantity -1
+ok 4 - reject quantity -1
+  ---
+  duration_ms: 1.22205
+  type: 'test'
+  ...
+# Subtest: reject quantity 1.5
+ok 5 - reject quantity 1.5
+  ---
+  duration_ms: 0.152394
+  type: 'test'
+  ...
+# Subtest: reject quantity 3
+ok 6 - reject quantity 3
+  ---
+  duration_ms: 0.092817
+  type: 'test'
+  ...
+# Subtest: reject quantity NaN
+ok 7 - reject quantity NaN
+  ---
+  duration_ms: 0.072366
+  type: 'test'
+  ...
+# Subtest: reject quantity Infinity
+ok 8 - reject quantity Infinity
+  ---
+  duration_ms: 0.064795
+  type: 'test'
+  ...
+# Subtest: reject quantity 1000001
+ok 9 - reject quantity 1000001
+  ---
+  duration_ms: 0.206054
+  type: 'test'
+  ...
+# Subtest: reject duplicate physical row IDs
+ok 10 - reject duplicate physical row IDs
+  ---
+  duration_ms: 0.51584
+  type: 'test'
+  ...
+# Subtest: reject orphaned location reference
+ok 11 - reject orphaned location reference
+  ---
+  duration_ms: 0.200215
+  type: 'test'
+  ...
+# Subtest: reject circular hierarchy
+ok 12 - reject circular hierarchy
+  ---
+  duration_ms: 0.136361
+  type: 'test'
+  ...
+# Subtest: reject malformed card cache and prototype keys
+ok 13 - reject malformed card cache and prototype keys
+  ---
+  duration_ms: 0.188047
+  type: 'test'
+  ...
+# Subtest: reject invalid JSON and unsupported backup version
+ok 14 - reject invalid JSON and unsupported backup version
+  ---
+  duration_ms: 0.19
+  type: 'test'
+  ...
+# Subtest: large collection indexed counts
+ok 15 - large collection indexed counts
+  ---
+  duration_ms: 23.385657
+  type: 'test'
+  ...
+# Subtest: loopback server and security headers
+ok 16 - loopback server and security headers
+  ---
+  duration_ms: 70.788596
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 133.588573

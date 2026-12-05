@@ -1,0 +1,8 @@
+PASS startup (simulated IndexedDB; CSP not exercised)
+PASS themes, unchanged archive, persistence and responsive navigation
+PASS English edit + persistent language and inventory after reload
+PASS gallery, search, deck, goldfishing, library and binder
+PASS invalid backup rejected, corrupted archive protected, valid restore
+PASS simulated restore transaction failure leaves live archive unchanged
+PASS import parser bounds
+PASS indexed deck match 50k inventory: {'old_ms': 8925, 'new_ms': 139, 'equal': True}

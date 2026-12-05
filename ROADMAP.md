@@ -1,4 +1,4 @@
-﻿# MTG Vault Roadmap
+# MTG Vault Roadmap
 
 This roadmap describes proposed development priorities.
 Features and version assignments may change based on community feedback.
@@ -15,15 +15,59 @@ Features and version assignments may change based on community feedback.
 - Consolidated reference prices
 - Individual and bulk inventory editing
 
-## v0.9.0 - Stability and Internationalization
+## v0.9.0 - Stability and Internationalization (Implemented)
 
-- [ ] English and German UI localization
-- [ ] Performance improvements for large collections
-- [ ] Automated regression tests
-- [ ] Improved error handling
-- [ ] Data integrity and backup validation
-- [ ] Security review
-- [ ] General UI and UX improvements
+Included in the v0.9.1 public beta.
+
+- [x] English and German UI language selection
+- [x] Performance improvements for large collections
+- [x] Automated regression tests
+- [x] Improved error handling
+- [x] Data integrity and backup validation
+- [x] Internal security review and server hardening
+- [x] General UI and UX improvements
+
+## v0.9.1 - Themes and Visual Polish
+
+- [x] Dark theme
+- [x] Light theme
+- [x] Wine-red theme
+- [x] Persistent theme selection
+- [x] Responsive navigation
+- [x] Improved card visualization
+- [x] Improved binder and box presentation
+- [x] Improved deck and goldfishing presentation
+- [x] Reduced-motion support
+- [x] Updated documentation and screenshots
+
+### Remaining Quality Improvements
+
+- [ ] Complete all remaining English translations
+- [ ] Independent security audit
+- [ ] Formal accessibility review
+- [ ] Extended automated integration testing
+- [ ] Further large-collection performance testing
+
+## v0.9.1 - Themes and Visual Polish
+
+- [x] Dark theme
+- [x] Light theme
+- [x] Wine-red theme
+- [x] Persistent theme selection
+- [x] Responsive navigation
+- [x] Improved card visualization
+- [x] Improved binder and box presentation
+- [x] Improved deck and goldfishing presentation
+- [x] Reduced-motion support
+- [x] Updated documentation and screenshots
+
+### Remaining Quality Improvements
+
+- [ ] Complete all remaining English translations
+- [ ] Independent security audit
+- [ ] Formal accessibility review
+- [ ] Extended automated integration testing
+- [ ] Further large-collection performance testing
 
 ## v0.10.0 - Collection and Deck Management
 

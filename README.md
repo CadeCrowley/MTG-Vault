@@ -2,9 +2,12 @@
 
 A local-first Magic: The Gathering collection manager, visual card gallery, deck builder and manual solo playtesting tool for desktop browsers.
 
-**Status:** v0.8.1 · early preview · German user interface. Developed iteratively with substantial ChatGPT-generated code and user-directed requirements and testing. Community feedback and code review are welcome.
+**Status:** v0.9.1 · public beta · German and English UI (some translation gaps remain). Developed iteratively with substantial ChatGPT-generated code and user-directed requirements and testing. Community feedback and code review are welcome.
 
 ## Features
+
+- Dark, Light and wine-red themes with persistent local preference, responsive navigation and reduced-motion support.
+- Improved backup validation, storage failure handling, local server hardening and regression tests.
 
 - CSS 3D card tilt, foil simulation, enlarged card inspection and card backs.
 - ManaBox CSV and TXT imports; multiple collections, nested boxes and two-page binders.
@@ -17,37 +20,25 @@ A local-first Magic: The Gathering collection manager, visual card gallery, deck
 
 ## Screenshots
 
-The following screenshots show the German desktop interface and example usage from the development builds. Some screenshots may display an earlier version label.
+Actual v0.9.1 application screenshots using the bundled demo inventory. Card art and live pricing were not loaded in the isolated test environment.
 
-### Collection gallery
+### Dark
+![Dark collection workspace](screenshots/collection-dark.png)
 
-![Collection gallery with inventory, filters and reference prices](screenshots/collection-gallery.webp)
+### Light
+![Light collection workspace](screenshots/collection-light.png)
 
-### Card inspector
+### Red
+![Wine-red collection workspace](screenshots/collection-red.png)
 
-![CSS 3D card inspector with localized metadata and reference prices](screenshots/card-inspector.webp)
+### Other views
+- [Card inspector (Red)](screenshots/inspector-red.png)
+- [Binder (Red)](screenshots/binder-red.png)
+- [Deck builder (Light)](screenshots/deck-light.png)
+- [Goldfishing (Light)](screenshots/goldfishing-light.png)
+- [Compact layout (Red)](screenshots/collection-red-compact.png)
 
-### Two-page binder
-
-![Two-page binder with individual card slots](screenshots/binder-view.webp)
-
-### Storage box
-
-![Storage box with numbered card slots](screenshots/box-view.webp)
-
-### Deck builder
-
-![Deck overview with commander selection, card types and mana curve](screenshots/deck-builder.webp)
-
-### Goldfishing
-
-![Active solo playtest showing tapped cards, attached cards, counters and game zones](screenshots/goldfishing-play.webp)
-
-### Library search
-
-![Library search with card selection, target zone and shuffle controls](screenshots/goldfishing-search.webp)
-
-Card imagery and game materials shown in these screenshots belong to their respective rights holders. See [NOTICE.md](NOTICE.md).
+See [NOTICE.md](NOTICE.md) for third-party notices.
 
 ## Getting started (Windows)
 
@@ -62,13 +53,13 @@ No npm dependencies, account or cloud storage service are required. Stop the loc
 
 ## Known limitations
 
-- German interface; a wider UI localization is not implemented.
+- German and English UI; some dynamic messages and untranslated strings remain.
 - 3D and foil effects are CSS simulations, not a full physical renderer.
 - Goldfishing is manual; there is no rules engine or deck-legality checker.
 - Some localized card data or imagery may not exist in Scryfall; fallback images may differ from physical copies.
 - Prices are estimates, not live offers or condition/language-specific valuations. Low/high describe the available source reference prices.
 - Catalog and image requests use the internet; offline image storage is not implemented.
-- Earlier tests used simulated API and storage responses. A comprehensive native Windows, live-network, security and persistence review is still needed.
+- The maintainer reported successful local RC1 acceptance. The new theme update was tested with isolated Chromium and simulated IndexedDB; native Windows and live-network testing of v0.9.1 remain pending. No comprehensive independent security or accessibility audit has been completed.
 
 ## Data and privacy
 
@@ -77,6 +68,9 @@ Collection and deck state is kept in the browser's IndexedDB. The local server b
 ## Project files
 
 - `MTG-Vault.html` — application UI, CSS and client logic
+- `vault-core.js` - validation and shared helpers
+- `vault-i18n.js` - German/English interface translation
+- `tests/` - regression tests; see [TESTING.md](TESTING.md)
 - `start.cjs` — local Node.js HTTP server and catalog cache
 - `Start-Vault.cmd` — Windows launcher
 - `README.txt` — German usage notes and version history
@@ -88,19 +82,26 @@ Open an issue with the version, browser, operating system, steps to reproduce, e
 
 ## License and credits
 
-See [NOTICE.md](NOTICE.md). The application source code is licensed under the [MIT License](LICENSE). No license to third-party card art, rules text, logos, card data or price feeds is granted by a software license.
+See [NOTICE.md](NOTICE.md). Application source code is licensed under the [MIT License](LICENSE). No license to third-party card art, rules text, logos, card data or price feeds is granted by a software license.
 
-## Project Links
+## Upgrade and verification
 
-- [Download MTG Vault](https://github.com/CadeCrowley/MTG-Vault/releases)
-- [Roadmap](ROADMAP.md)
-- [Changelog](CHANGELOG.md)
-- [Contributing Guidelines](CONTRIBUTING.md)
-- [Report a Bug](https://github.com/CadeCrowley/MTG-Vault/issues/new/choose)
-- [Community Discussions](https://github.com/CadeCrowley/MTG-Vault/discussions)
+Export a JSON backup before changing versions. Use the full application package when upgrading from v0.8.1. Test v0.9.1 in a separate browser profile before using your real collection. Theme preferences are stored locally, separately from the inventory. See [V0.9.1-CHANGES.md](V0.9.1-CHANGES.md).
+
+## Project links
+
+- [GitHub repository](https://github.com/CadeCrowley/MTG-Vault)
+- [Releases](https://github.com/CadeCrowley/MTG-Vault/releases)
+- [Roadmap](https://github.com/CadeCrowley/MTG-Vault/blob/main/ROADMAP.md)
+- [Issues](https://github.com/CadeCrowley/MTG-Vault/issues)
+- [Discussions](https://github.com/CadeCrowley/MTG-Vault/discussions)
+
 
 ## Community Standards
 
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Security Policy](SECURITY.md)
 - [Accessibility Statement](ACCESSIBILITY.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+- [Regression Testing](TESTING.md)
